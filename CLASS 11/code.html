@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container{
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px black;
+            width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+        }
+
+        .form {
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 100px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        } 
+        button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 Student Registration</h1>
+
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="text" id="class" placeholder="Enter Class">
+        <input type="number" id="age" placeholder="Enter Age">
+        <button id="addBtn">Add Student</button>
+
+        <table id="studentTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Age</th>
+                </tr>
+            </thead>
+            <tbody>
+                 <!-- Student rows appear here -->
+            </tbody>
+        </table>
+    </div>
+    <script>
+        document.getElementById("addBtn").addEventListener("click", function () {
+            let name = document.getElementById("name").value;
+            let studentClass = document.getElementById("class").value;
+            let age = document.getElementById("age").value;
+
+            if (name === "" || studentClass === "" || age === "" ) {
+                alert("Please fill all feilds!")
+                return;
+            }
+
+            // Create a new row
+            let table = document.getElementById("studentTable").getElementsByTagName('tbody')[0];
+            let newRow = table.insertRow();
+
+            newRow.insertCell(0).innerText = name
+            newRow.insertCell(1).innerText = studentClass
+            newRow.insertCell(2).innerText = age
+
+            document.getElementById("name").value = "";
+            document.getElementById("class").value = "";
+            document.getElementById("age").value = "";            
+        });
+    </script>
+</body>
+</html>

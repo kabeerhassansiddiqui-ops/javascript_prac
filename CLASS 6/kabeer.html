@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script> 
+        // avg = (num1,num2,num3) => {
+        //     let sum =num1+num2+num3;
+        //     let ans = sum / 3;
+        //     return ans;
+        // }
+        // let a = parseInt(prompt("Enter value 1"));
+        // let b = parseInt(prompt("Enter value 2"));
+        // let c = parseInt(prompt("Enter value 3"));
+        // let res = avg (a,e,c);
+        // console.log(res);
+
+        function square(num) {
+            let sq = num * num;
+            return sq;
+        }
+        let area = square(4) * 3.14; //using return value again
+        console.log(area);
+
+//----------------------------Local & Global Variable----------------------------------------
+        let localvar;
+        function great (){
+            localvar = "Hello world"
+            console.log(localvar);
+        }
+        great();
+        console.log(localvar);
+    </script>
+</body>
+</html>

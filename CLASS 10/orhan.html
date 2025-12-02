@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            border: 3px solid black;
+            width: 70px;
+            height: 70px;
+        }
+    </style>
+</head>
+<body>
+     <div class="box" id="box1">box1</div>
+    <div class="box">box2</div>
+    <div class="box">box3</div>
+    <div class="box">box4</div>
+
+    <ul id="list">
+        <li><a href="">HOME</a></li>
+        <li><a href="">CONTACT US</a></li>
+        <li><a href="">ABOUT US</a></li>
+    </ul>
+
+    <h1 id="head1">HEADING ONE</h1>
+    <h2 id="head2">HEADING TWO</h2>
+    <h3 id="head3">HEADING THREE</h3>
+    <p id="myclass">Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore vero ipsum, eaque veniam iste quae voluptatibus sapiente quia. Delectus maiores esse ullam incidunt non magnam enim recusandae qui pariatur veritatis molestiae quae necessitatibus quam suscipit aliquam, ea quis dolor repudiandae perspiciatis? Fugiat reiciendis vel quaerat est nobis dolorem distinctio eius!</p>
+
+    <button id="btn" onclick="text()">CLICK ME!</button>
+
+    <ul id="parent">
+        <li>APPLE</li>
+        <li>MANGO</li>
+        <li>BANANA</li>
+    </ul>
+
+    <input type="text" class="input2" placeholder="Enter your Name"><br>
+    <input type="password" class="input2" placeholder="Enter your password"><br>
+    <input type="email" class="input2" placeholder="Enter your Email"><br>
+    <button id="btn1" onclick="check()">SUBMIT</button><br>
+
+    <script>
+        let color = document.querySelector("#parent").children[1].previousElementSibling;
+        color.style.backgroundColor = "pink";
+
+        let boxes = document.querySelectorAll(".box")
+        for (let i = 0; i < boxes.length; i++) {
+            boxes[i].style.backgroungColor = "blue";
+            boxes[i].style.color = "white";
+        }
+
+        check = () => {
+            let inputs = document.querySelectorAll(".input2")
+            let val = false;
+            for (let a = 0; a < inputs.length; a++) {
+                if (inputs[a].value === "") {
+                    val = true;
+                }else{
+                    val = false;
+                }
+            }
+            if (val === true) {
+                alert("FILL THE FORM COMPLETELY")
+            }else{
+                alert("YOUR FORM SUBMITTED SUCCESSFULLY!")
+            }
+        }
+
+        let back = false;
+        change = () => {
+            let theme = document.body;
+            if (back == false) {
+                back = true
+                theme.style.backgroundColor = "black"
+                theme.style.color = "white"
+            }else{
+                back = false;
+                theme.style.backgroundColor = "white"
+                theme.style.color = "red"
+            }
+        }
+
+        // let text = document.querySelector("#head1");
+        // console.log(text.innerText);
+        // text.innerText = "HELLO WORLD"
+        // text.innerHTML = "<u><i>JAVA SCRIPT</u>"
+
+        let text2 = false;
+        text = () => {
+            let text = document.querySelector("#head1");
+            if (text2 == false) {
+                text2 = true
+                text.innerHTML = "JAVA SCRIPT"
+            }else{
+                text2 = false;
+                text.innerHTML = "HELLO WORLD"
+            }
+        }
+    </script>
+</body>
+</html>
